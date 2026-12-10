@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["3NVDP4QG25.io.sundaymornings.hardcount"],
+        "components": [
+          { "/": "/hard-count/build/*", "comment": "A shared Hard Count build opens in the app." }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Hard Count build · Sunday Mornings LLC</title>
+<meta name="description" content="A build someone shared from Hard Count, the football deckbuilder by Sunday Mornings LLC.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/sun.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="sheet">
+<header class="mast">
+  <div class="dateline"><span>Sunday edition</span><span>A shared build</span><span>sundaymornings.io</span></div>
+  <div class="title">
+    <svg viewBox="0 0 64 48" fill="none" stroke="#1d1b18" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 36a18 18 0 0 1 36 0z" fill="#f4b23f"/><path d="M4 36h56M32 7v6M14.5 14.5l4.2 4.2M49.5 14.5l-4.2 4.2M6 26h6M52 26h6M16 42h32"/></svg>
+    <h1><a href="/">Sunday Mornings</a></h1>
+  </div>
+  <nav aria-label="Sections"><a href="/">Front page</a><a href="/hard-count/">Hard Count</a><a href="/privacy/">Privacy</a></nav>
+</header>
+
+<!-- A build link from the game (Hard Count's SPEC.md, Builds, Share). On an iPhone with the app, iOS opens the link in
+     the app (/.well-known/apple-app-site-association). Anywhere else this page shows the build's own summary, the d in
+     the link's #build= part, which is base64url JSON. It is read as text only and never sent anywhere. -->
+<main class="page">
+  <img class="icon" src="/hard-count/icon.png" alt="Hard Count's icon: a hand of three player cards">
+  <p class="kicker">A shared build</p>
+  <h2 id="who">A Hard Count build</h2>
+  <p class="deck" id="what">Someone shared a season from Hard Count, the football deckbuilder.</p>
+  <p>Have the app? Open this link on your iPhone and the build opens in Hard Count.</p>
+  <div class="actions"><span class="btn off" aria-disabled="true">App Store · Coming soon</span><a class="btn" href="/hard-count/">About the game</a></div>
+</main>
+
+<footer>
+  <span>© 2026 Sunday Mornings LLC</span>
+  <nav aria-label="Footer"><a href="/">Front page</a><a href="/privacy/">Privacy</a><a href="mailto:feedback@sundaymornings.io">Contact</a></nav>
+</footer>
+</div>
+<script>
+(function () {
+  var m = /^#build=([A-Za-z0-9_-]+)/.exec(location.hash);
+  if (!m) return;
+  try {
+    var s = m[1].replace(/-/g, '+').replace(/_/g, '/');
+    var o = JSON.parse(decodeURIComponent(escape(atob(s + '==='.slice((s.length + 3) % 4)))));
+    var clean = function (v, n) { return typeof v === 'string' ? v.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n) : ''; };
+    var name = clean(o.n, 20), what = clean(o.d, 400);
+    if (name) document.getElementById('who').textContent = name + "'s build";
+    if (what) document.getElementById('what').textContent = what;
+  } catch (e) {}
+})();
+</script>
+</body>
+</html>
