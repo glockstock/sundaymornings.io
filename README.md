@@ -1,6 +1,6 @@
 # sundaymornings.io
 
-The website of Sunday Mornings LLC, served by GitHub Pages at https://sundaymornings.io.
+The website of Sunday Mornings Technology, the trade name (DBA) of Sunday Mornings Nutrition LLC, served by GitHub Pages at https://sundaymornings.io.
 
 - `index.html`: the front page, with Hard Count as the lead story and the feedback address.
 - `hard-count/`: Hard Count's help and support page (the App Store support URL) and the pictures it uses.
